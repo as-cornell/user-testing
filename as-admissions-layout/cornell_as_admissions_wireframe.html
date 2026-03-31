@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&S Admissions — Version A (Tabs)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#111;font-size:14px;line-height:1.6}
+.page{max-width:900px;margin:0 auto;padding:24px 20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bbb;padding-bottom:12px;margin-bottom:24px}
+.topbar-brand{font-size:13px;font-weight:600;color:#111}
+.nav{display:flex;gap:0;border-bottom:1px solid #bbb;margin-bottom:32px}
+.nav-item{padding:8px 16px;font-size:12px;color:#555;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.nav-item.active{color:#111;border-bottom:2px solid #111;font-weight:500}
+.eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.eyebrow-label{font-size:10px;text-transform:uppercase;color:#555;letter-spacing:.06em}
+.eyebrow-rule{flex:1;height:1px;background:#bbb}
+.page-title{font-size:22px;font-weight:600;margin-bottom:8px}
+.page-subtitle{font-size:13px;color:#555;margin-bottom:28px;max-width:560px}
+.jump-nav{background:#f5f5f5;border:1px solid #bbb;border-radius:3px;padding:12px 16px;margin-bottom:32px}
+.jump-nav-label{font-size:10px;text-transform:uppercase;color:#555;letter-spacing:.06em;margin-bottom:8px}
+.jump-nav-links{display:flex;flex-wrap:wrap;gap:6px}
+.jump-link{font-size:12px;color:#111;text-decoration:underline;padding:3px 8px;border:1px solid #bbb;border-radius:3px;cursor:pointer;background:#fff}
+.jump-link:hover{background:#f5f5f5}
+.section-tabs{display:flex;border:1px solid #bbb;border-radius:3px;overflow:hidden}
+.stab{flex:1;padding:10px 8px;text-align:center;font-size:11px;font-weight:500;cursor:pointer;background:#f5f5f5;border-right:1px solid #bbb;color:#555}
+.stab:last-child{border-right:none}
+.stab.active{background:#111;color:#fff}
+.stab:hover:not(.active){background:#e5e5e5;color:#111}
+.section-panel{display:none;border:1px solid #bbb;border-top:none;border-radius:0 0 3px 3px;padding:24px}
+.section-panel.active{display:block}
+.section-heading{font-size:16px;font-weight:600;padding-bottom:6px;border-bottom:1px solid #bbb;margin-bottom:16px}
+.subsection-heading{font-size:13px;font-weight:600;margin:18px 0 6px;border-left:3px solid #111;padding-left:8px}
+.body-text{font-size:13px;color:#333;margin-bottom:10px;line-height:1.6}
+.req-list{list-style:none;margin:0 0 14px;padding:0}
+.req-list li{font-size:13px;padding:5px 0 5px 16px;border-bottom:1px solid #f0f0f0;position:relative;color:#222}
+.req-list li:last-child{border-bottom:none}
+.req-list li::before{content:"—";position:absolute;left:0;color:#aaa;font-size:11px;top:7px}
+.req-list li strong{color:#111}
+.note-box{background:#f5f5f5;border:1px solid #bbb;border-left:3px solid #111;border-radius:3px;padding:10px 12px;font-size:12px;color:#444;margin:12px 0}
+.tag{display:inline-block;font-size:10px;text-transform:uppercase;background:#fff;color:#111;border:1px solid #111;padding:2px 6px;border-radius:2px;letter-spacing:.04em}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.col-card{background:#fff;border:1px solid #bbb;border-radius:3px;padding:14px}
+.col-card:hover{border-color:#111}
+.col-card-title{font-size:12px;font-weight:600;margin-bottom:4px}
+.col-card-desc{font-size:11px;color:#555}
+.img-ph{background:#eee;border:1px solid #bbb;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;height:130px}
+.img-ph .ch-h{position:absolute;top:50%;left:0;right:0;height:1px;background:#ccc}
+.img-ph .ch-v{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#ccc}
+.img-ph .ch-dot{width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #ccc;position:relative;z-index:1}
+.img-ph .ph-label{font-size:10px;text-transform:uppercase;color:#aaa;letter-spacing:.06em;margin-top:8px;position:relative;z-index:1}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat-card{background:#f5f5f5;border:1px solid #bbb;border-radius:3px;padding:14px 12px;text-align:center}
+.stat-num{font-size:26px;font-weight:700;font-family:Georgia,serif;color:#111;line-height:1}
+.stat-label{font-size:10px;color:#555;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid #bbb}
+.cta-btn{font-size:12px;padding:7px 14px;border:1px solid #111;border-radius:3px;cursor:pointer;background:#111;color:#fff;text-decoration:none;display:inline-block}
+.cta-btn.secondary{background:#fff;color:#111}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.contact-item{background:#f5f5f5;border:1px solid #bbb;border-radius:3px;padding:10px 12px}
+.contact-label{font-size:10px;text-transform:uppercase;color:#555;margin-bottom:2px;letter-spacing:.04em}
+.contact-val{font-size:12px;color:#111;text-decoration:underline;text-decoration-color:#111}
+.step-list{margin:10px 0}
+.step-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.step-item:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;background:#111;color:#fff;border-radius:50%;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.step-desc{font-size:12px;color:#555}
+.elig-table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}
+.elig-table th{background:#111;color:#fff;padding:7px 10px;text-align:left;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.elig-table td{padding:7px 10px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.elig-table tr:nth-child(even) td{background:#f9f9f9}
+.divider{height:1px;background:#e5e5e5;margin:20px 0}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="topbar">
+    <div style="font-size:11px;color:#555;display:flex;gap:6px;align-items:center">
+      <span style="font-size:13px;font-weight:600;color:#111">Cornell University</span>
+      <span style="color:#bbb">›</span>
+      <span style="color:#111">College of Arts &amp; Sciences</span>
+    </div>
+    <div style="font-size:11px;color:#555">as.cornell.edu</div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-item active">Admissions</div>
+    <div class="nav-item">Education</div>
+    <div class="nav-item">Research &amp; Scholarship</div>
+    <div class="nav-item">Public Engagement</div>
+    <div class="nav-item">The College</div>
+  </div>
+
+  <div class="eyebrow"><span class="eyebrow-label">Admissions</span><div class="eyebrow-rule"></div></div>
+  <h1 class="page-title">Requirements &amp; Process</h1>
+  <p class="page-subtitle">Everything you need to know about applying to Arts &amp; Sciences — first-year, transfer, internal transfer, and graduate.</p>
+
+  <div class="jump-nav">
+    <div class="jump-nav-label">On this page</div>
+    <div class="jump-nav-links">
+      <span class="jump-link" onclick="switchTab(0)">Undergraduate</span>
+      <span class="jump-link" onclick="switchTab(1)">Transfer</span>
+      <span class="jump-link" onclick="switchTab(2)">Internal Transfer</span>
+      <span class="jump-link" onclick="switchTab(3)">Graduate</span>
+    </div>
+  </div>
+
+  <div class="section-tabs">
+    <div class="stab active" onclick="switchTab(0)">Undergraduate</div>
+    <div class="stab" onclick="switchTab(1)">Transfer</div>
+    <div class="stab" onclick="switchTab(2)">Internal Transfer</div>
+    <div class="stab" onclick="switchTab(3)">Graduate</div>
+  </div>
+
+  <div class="section-panel active" id="panel-0">
+    <h2 class="section-heading">Undergraduate Admissions</h2>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">&gt;2,000</div><div class="stat-label">Courses in A&amp;S</div></div>
+      <div class="stat-card"><div class="stat-num">42</div><div class="stat-label">Majors to choose</div></div>
+      <div class="stat-card"><div class="stat-num">~4,600</div><div class="stat-label">Students enrolled</div></div>
+    </div>
+    <div class="subsection-heading">Required high school coursework</div>
+    <ul class="req-list">
+      <li><strong>English</strong> — 4 units</li>
+      <li><strong>Mathematics</strong> — 3 units, including pre-calculus</li>
+      <li><strong>Science</strong> — 3 units</li>
+      <li><strong>Language</strong> — 3 units of one language (heritage speakers: at least Level 3)</li>
+      <li><strong>Recommended</strong> — additional unit of advanced math and science</li>
+    </ul>
+    <div class="subsection-heading">Required application materials</div>
+    <p class="body-text">Submit via the <strong>Common Application</strong>. A&amp;S also requires:</p>
+    <ul class="req-list">
+      <li>Official high school transcript + Mid-Year Report</li>
+      <li>Counselor recommendation and School Report</li>
+      <li>2 teacher evaluations</li>
+      <li><strong>SAT/ACT scores</strong> — required for Fall 2026 (all applicants: QuestBridge, ED, RD)</li>
+      <li>English proficiency exam if requested (international students)</li>
+      <li>Cornell Writing Supplement</li>
+      <li>$85 application fee or fee waiver</li>
+    </ul>
+    <div class="note-box"><strong>Optional:</strong> Music recordings up to 10 minutes may be submitted electronically. No other supplemental materials (portfolios, films, papers) are reviewed outside the Common App.</div>
+    <div class="subsection-heading">Interviews</div>
+    <p class="body-text">A&amp;S does not offer or require interviews. In the interest of fairness, interviews are not part of our process. Explore Cornell virtually instead:</p>
+    <div class="two-col">
+      <div class="col-card"><div class="col-card-title">Virtual Visit</div><div class="col-card-desc">cornell.edu/visit — campus tours and virtual info sessions</div></div>
+      <div class="col-card"><div class="col-card-title">4-Part Info Session</div><div class="col-card-desc">YouTube series covering academics, student life, and more</div></div>
+    </div>
+    <div class="subsection-heading">Contact &amp; next steps</div>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="contact-label">Email</div><div class="contact-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e38290bc82878e8a90908a8c8d90a3808c918d868f8fcd868796">[email&#160;protected]</a></div></div>
+      <div class="contact-item"><div class="contact-label">Phone</div><div class="contact-val">607-255-4833</div></div>
+      <div class="contact-item"><div class="contact-label">Ask a student</div><div class="contact-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="50333f223e353c3c7e31237e313d3231232331343f222310373d31393c7e333f3d">[email&#160;protected]</a></div></div>
+      <div class="contact-item"><div class="contact-label">Mailing list</div><div class="contact-val">Join via admissions portal</div></div>
+    </div>
+    <div class="cta-row">
+      <span class="cta-btn">Apply Now</span>
+      <span class="cta-btn secondary">FAQs</span>
+      <span class="cta-btn secondary">First-Year Requirements</span>
+    </div>
+  </div>
+
+  <div class="section-panel" id="panel-1">
+    <h2 class="section-heading">Transfer Admissions</h2>
+    <p class="body-text">Review Cornell's full transfer timeline and FAQs before applying. A&amp;S-specific requirements are below.</p>
+    <div class="subsection-heading">Requirements at a glance</div>
+    <ul class="req-list">
+      <li>Minimum <strong>60 credits</strong> completed at Cornell</li>
+      <li><strong>Four semesters in residency</strong> in A&amp;S</li>
+      <li>Junior transfers must fulfill <strong>prerequisite coursework</strong> for intended major before arrival</li>
+    </ul>
+    <div class="note-box">For AP credit, see <strong>Advanced Placement and Advanced Standing</strong>. For transfer credits, see <strong>Transferring Credits</strong>.</div>
+    <div class="subsection-heading">Transfer Option (TO)</div>
+    <p class="body-text">A select group of first-year applicants may be invited to apply as a sophomore transfer after one year of full-time study elsewhere. <span class="tag">Not an offer of admission</span></p>
+    <p class="body-text" style="font-weight:600;margin-top:10px">To be competitive, TO students should:</p>
+    <ul class="req-list">
+      <li>Complete <strong>two semesters or three quarters</strong> of full-time study at a regionally accredited institution (summer doesn't count)</li>
+      <li>Take a broad selection of <strong>liberal arts and sciences</strong> courses — not business, engineering, or pre-professional programs</li>
+      <li>Complete at least one <strong>writing-intensive composition course</strong>, even with AP/IB credit</li>
+      <li>Earn minimum <strong>3.5 GPA each semester</strong>, no grade lower than B-, especially in major-related courses</li>
+    </ul>
+    <div class="note-box"><strong>Note:</strong> The TO cannot be deferred. A&amp;S cannot pre-review planned coursework. Significant shifts in intended major toward more selective programs may affect competitiveness.</div>
+    <div class="cta-row">
+      <span class="cta-btn">Apply Now</span>
+      <span class="cta-btn secondary">Major Prerequisites</span>
+      <span class="cta-btn secondary"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7e1f0d530a0c1f100d181b0c3e1d110c101b1212501b1a0b">[email&#160;protected]</a></span>
+    </div>
+  </div>
+
+  <div class="section-panel" id="panel-2">
+    <h2 class="section-heading">Internal Transfer to Arts &amp; Sciences</h2>
+    <p class="body-text">For current Cornell students in another college. Admission is selective — meeting requirements does not guarantee admission.</p>
+    <div class="note-box">No advising meeting is required or available for prospective applicants. Attend an info session or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3c2d08ed7d1c2cdd0c5c6d1e3c0ccd1cdc6cfcf8dc6c7d6">[email&#160;protected]</a>.</div>
+    <div class="subsection-heading">Three-step process</div>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div><div class="step-title">Confirm eligibility</div><div class="step-desc">Check GPA, academic standing, timing, and major requirements below.</div></div></div>
+      <div class="step-item"><div class="step-num">2</div><div><div class="step-title">Review A&amp;S degree &amp; major requirements</div><div class="step-desc">Check departmental websites for prerequisites and the A&amp;S degree requirements page.</div></div></div>
+      <div class="step-item"><div class="step-num">3</div><div><div class="step-title">Submit application by the deadline</div><div class="step-desc">Include academic course plan and major department approval if required. <strong>Deadline: December 1</strong> (junior major approval forms due January 1).</div></div></div>
+    </div>
+    <div class="subsection-heading">Eligibility requirements</div>
+    <table class="elig-table">
+      <thead><tr><th>Criterion</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Academic standing</td><td>Good standing in home college</td></tr>
+        <tr><td>GPA</td><td>Cumulative 3.0 AND 3.0 in 12 credits in semester of application</td></tr>
+        <tr><td>Earliest application</td><td>End of 2nd semester (rising sophomore)</td></tr>
+        <tr><td>Latest application</td><td>End of 1st semester as a junior</td></tr>
+        <tr><td>Graduation</td><td>Must graduate on time — no extra semesters beyond senior year</td></tr>
+      </tbody>
+    </table>
+    <div class="subsection-heading">Not eligible</div>
+    <ul class="req-list">
+      <li>Seniors and current second-semester juniors</li>
+      <li>Students who have already internally transferred once (returning to A&amp;S excepted)</li>
+      <li>Students not in good academic standing</li>
+    </ul>
+    <div class="subsection-heading">Strongly discouraged</div>
+    <ul class="req-list">
+      <li>Students who externally transferred into another Cornell college</li>
+      <li>Students previously denied A&amp;S internal transfer</li>
+    </ul>
+    <div class="subsection-heading">What competitive applicants typically show</div>
+    <ul class="req-list">
+      <li>Applied early — 2nd semester of first year or 1st–2nd semester of sophomore year</li>
+      <li>Progress toward 100 A&amp;S credits required for graduation</li>
+      <li>Progress toward A&amp;S language requirement (or exemption)</li>
+      <li>First-Year Writing Seminar completed with strong performance</li>
+      <li>Strong grades in major-related coursework — no repeated courses</li>
+    </ul>
+    <div class="subsection-heading">Info sessions</div>
+    <div class="two-col">
+      <div class="col-card"><div class="col-card-title">Monday, Feb 23, 2026</div><div class="col-card-desc">6:00 pm — Register via Zoom</div></div>
+      <div class="col-card"><div class="col-card-title">Wednesday, Feb 25, 2026</div><div class="col-card-desc">7:00 pm — Register via Zoom</div></div>
+    </div>
+    <div class="cta-row">
+      <span class="cta-btn">Internal Transfer Application</span>
+      <span class="cta-btn secondary">A&amp;S Degree Requirements</span>
+      <span class="cta-btn secondary"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d5b4a6f8a1a7b4bba6b3b0a795b6baa7bbb0b9b9fbb0b1a0">[email&#160;protected]</a></span>
+    </div>
+  </div>
+
+  <div class="section-panel" id="panel-3">
+    <h2 class="section-heading">Graduate Admissions</h2>
+    <div class="two-col" style="margin-bottom:16px;align-items:start">
+      <div class="img-ph"><div class="ch-h"></div><div class="ch-v"></div><div class="ch-dot"></div><div class="ph-label">Graduate research</div></div>
+      <div>
+        <p class="body-text">Work alongside prize-winning faculty who are pioneers in their fields and fellow researchers from around the world.</p>
+        <p class="body-text">You are treated as a colleague in the pursuit of knowledge, with full access to the culture of collaboration and interdisciplinary research.</p>
+      </div>
+    </div>
+    <div class="subsection-heading">Explore your options</div>
+    <ul class="req-list">
+      <li>Browse <strong>graduate fields</strong> offered through A&amp;S departments</li>
+      <li>Explore <strong>departments and programs</strong> at as.cornell.edu</li>
+      <li>Review admission requirements on the <strong>Cornell Graduate School website</strong></li>
+    </ul>
+    <div class="note-box">Graduate admissions are handled by the Cornell Graduate School, not the College directly. For questions, contact the Graduate School admissions office.</div>
+    <div class="cta-row">
+      <span class="cta-btn">Apply Now — Graduate School</span>
+      <span class="cta-btn secondary">Graduate School Contacts</span>
+      <span class="cta-btn secondary">Browse Graduate Fields</span>
+    </div>
+  </div>
+
+</div>
+
+<scr
+function switchTab(idx){
+  document.querySelectorAll('.stab').forEach(function(t,i){t.classList.toggle('active',i===idx)})
+  document.querySelectorAll('.section-panel').forEach(function(p,i){p.classList.toggle('active',i===idx)})
+}
+</script>
+<div style="position:fixed;top:16px;right:16px;z-index:9999">
+  <a href="#" onclick="window.history.back();return false;" style="display:inline-block;background:#c00;color:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;padding:10px 18px;border-radius:3px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.25)">&#8592; Return to study</a>
+</div>
+</body>
+</html>
