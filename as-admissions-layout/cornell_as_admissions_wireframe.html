@@ -266,14 +266,15 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#111;f
 
 </div>
 
-<scr
+<script>
 function switchTab(idx){
   document.querySelectorAll('.stab').forEach(function(t,i){t.classList.toggle('active',i===idx)})
   document.querySelectorAll('.section-panel').forEach(function(p,i){p.classList.toggle('active',i===idx)})
 }
 </script>
 <div style="position:fixed;top:16px;right:16px;z-index:9999">
-  <a href="#" onclick="window.history.back();return false;" style="display:inline-block;background:#c00;color:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;padding:10px 18px;border-radius:3px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.25)">&#8592; Return to study</a>
+  <a id="back-btn" href="index.html" style="display:inline-block;background:#c00;color:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;padding:10px 18px;border-radius:3px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.25)">&#8592; Return to study</a>
+  <script>var b=new URLSearchParams(location.search).get('back');if(b)document.getElementById('back-btn').href='index.html#'+b</script>
 </div>
 </body>
 </html>

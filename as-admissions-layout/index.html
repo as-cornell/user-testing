@@ -239,14 +239,14 @@ function populateScreens(ord) {
   setEl('p1-desc', protos[first].desc)
   setEl('p1-task-text', tasks[first])
   setEl('p1-step-label', 'Version ' + first + ' first')
-  document.getElementById('p1-link').href = protos[first].file
+  document.getElementById('p1-link').href = protos[first].file + '?back=proto1'
 
   setEl('p2-version-label', 'Version ' + second)
   setEl('p2-name', protos[second].name)
   setEl('p2-desc', protos[second].desc)
   setEl('p2-task-text', tasks[second])
   setEl('p2-step-label', 'Version ' + second + ' second')
-  document.getElementById('p2-link').href = protos[second].file
+  document.getElementById('p2-link').href = protos[second].file + '?back=proto2'
 }
 
 function startStudy() {
